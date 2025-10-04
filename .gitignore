@@ -1,0 +1,4 @@
+.env
+code-suggestion.pem
+venv
+__pycache__
