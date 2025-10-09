@@ -3,12 +3,12 @@ from code_analyzer import analyze_code
 
 st.title("AI Code Suggestion Tool")
 
-code_input = st.text_area("Paste your code snippet here:")
+code_input = st.text_area("Paste your code snippet here")
 
 if st.button("Analyze Code"):
     if code_input.strip() == "":
-        st.warning("Please enter some code to analyze!")
+        st.warning("Please enter some code to analyze")
     else:
         suggestions = analyze_code(code_input)
-        st.subheader("AI Suggestions:")
+        st.subheader("AI Suggestions")
         st.text(suggestions)
