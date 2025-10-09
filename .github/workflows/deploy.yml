@@ -19,7 +19,7 @@ jobs:
           username: ${{ secrets.AWS_USER }}
           key: ${{ secrets.AWS_SSH_KEY }}
           script: |
-            cd /path/to/your/app
+            cd //home/ubuntu/code-reviewer
             git pull origin master
             # Optional: restart your service
-            sudo systemctl restart myapp.service
+            sudo systemctl restart app.service
