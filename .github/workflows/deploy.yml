@@ -3,7 +3,7 @@ name: Deploy to AWS
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
@@ -20,6 +20,6 @@ jobs:
           key: ${{ secrets.AWS_SSH_KEY }}
           script: |
             cd /path/to/your/app
-            git pull origin main
+            git pull origin master
             # Optional: restart your service
             sudo systemctl restart myapp.service
