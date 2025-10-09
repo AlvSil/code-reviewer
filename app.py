@@ -1,7 +1,7 @@
 import streamlit as st
 from code_analyzer import analyze_code
 
-st.title("AI Code Suggestion Tool - WIP")
+st.title("AI Code Suggestion Tool")
 
 code_input = st.text_area("Paste your code snippet here")
 
