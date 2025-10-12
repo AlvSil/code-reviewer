@@ -6,7 +6,7 @@ import json
 
 # load_dotenv()
 
-secret_name = "google_ai_api_key"
+secret_name = "code-reviewer-openai-api-key"
 region_name = "us-east-1"  # replace with your AWS region
 
 client_sm = boto3.client('secretsmanager', region_name=region_name)
