@@ -27,8 +27,7 @@ def analyze_code(code_snippet: str) -> str:
     {code_snippet}
     """
 
-    client = genai.Client()
-    response = client.models.generate_content(
+    response = genai_client.models.generate_content(
         model="gemini-2.5-flash",
         contents=prompt,
     )
