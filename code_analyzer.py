@@ -22,6 +22,7 @@ def analyze_code(code_snippet: str) -> str:
     1. Suggestions for improvement (performance, readability, maintainability)
     2. Potential bugs or issues
     3. Best practices if applicable
+    If the code snippet is not valid please return the following response text: "A valid code snippet not been provided, please try again"
 
     Code:
     {code_snippet}
@@ -31,9 +32,5 @@ def analyze_code(code_snippet: str) -> str:
         model="gemini-2.5-flash",
         contents=prompt,
     )
-    
-    if response.text:
-        if 'provide a real code snippet' in response.text:
-            return 'This is not a valid input, please provide a real code snippet'
     
     return response.text
