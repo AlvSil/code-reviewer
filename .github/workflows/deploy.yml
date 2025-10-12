@@ -1,4 +1,4 @@
-name: Deploy to AWS
+name: Deploy Streamlit App
 
 on:
   push:
@@ -8,18 +8,33 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
 
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v0.1.6
-        with:
-          host: ${{ secrets.AWS_HOST }}
-          username: ${{ secrets.AWS_USER }}
-          key: ${{ secrets.AWS_SSH_KEY }}
-          script: |
-            cd //home/ubuntu/code-reviewer
-            git pull origin master
-            # Optional: restart your service
-            sudo systemctl restart app.service
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Deploy to EC2 via SSH
+      uses: appleboy/ssh-action@v0.1.7
+      with:
+        host: ${{ secrets.EC2_IP }}
+        username: ${{ secrets.EC2_USER }}
+        key: ${{ secrets.EC2_SSH_KEY }}
+        port: 22
+        script: |
+          echo "Pulling latest code..."
+          cd /home/ubuntu/code-reviewer
+          git reset --hard HEAD
+          git clean -fd
+          git pull origin master
+
+          echo "Activating virtualenv..."
+          source bin/activate
+
+          echo "Installing dependencies..."
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+          echo "Restarting Streamlit service..."
+          sudo systemctl daemon-reload
+          sudo systemctl restart app
+          sudo systemctl status app --no-pager
