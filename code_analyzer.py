@@ -31,4 +31,9 @@ def analyze_code(code_snippet: str) -> str:
         model="gemini-2.5-flash",
         contents=prompt,
     )
+    
+    if response.text:
+        if 'provide a real code snippet' in response.text:
+            return 'This is not a valid input, please provide a real code snippet'
+    
     return response.text
