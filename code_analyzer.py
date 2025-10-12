@@ -1,10 +1,10 @@
 import os
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 from google import genai
 import boto3
 import json
 
-load_dotenv()
+# load_dotenv()
 
 secret_name = "google_ai_api_key"
 region_name = "us-east-1"  # replace with your AWS region
